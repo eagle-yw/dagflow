@@ -17,10 +17,11 @@ set(CMAKE_CXX_STANDARD ${_SAVED_CXX_STANDARD})
 
 add_library(dagflow)
 
+file(GLOB_RECURSE DAGFLOW_COMMON_MODULES LIST_DIRECTORIES false CONFIGURE_DEPENDS common/*.cppm)
 
 target_sources(dagflow 
     PUBLIC FILE_SET CXX_MODULES FILES
-    common/types.ixx
+    ${DAGFLOW_COMMON_MODULES}
     dagflow.cppm
 )
 

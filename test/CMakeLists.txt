@@ -23,4 +23,5 @@ target_link_libraries(test
     gtest 
     gtest_main
     dagflow
+    nlohmann_json::nlohmann_json
 )

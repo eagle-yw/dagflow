@@ -13,6 +13,19 @@
                 "CMAKE_CXX_COMPILER": "/usr/sbin/g++",
                 "CMAKE_BUILD_TYPE": "Debug"
             }
+        },
+        {
+            "name": "clang20",
+            "displayName": "Clang 20.1.6 x86_64-pc-linux-gnu",
+            "description": "正在使用编译器: C = /usr/sbin/clang, CXX = /usr/sbin/clang++",
+            "binaryDir": "${sourceDir}/build",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/install",
+                "CMAKE_C_COMPILER": "/usr/sbin/clang",
+                "CMAKE_CXX_COMPILER": "/usr/sbin/clang++",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
         }
     ]
 }

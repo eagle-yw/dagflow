@@ -6,10 +6,13 @@ set(CMAKE_CXX_MODULE_STD ON)
 # 设置 C++26 标准
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_SCAN_FOR_MODULES ON)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 project(dagflow VERSION 0.1.0 LANGUAGES CXX)
 
 
 add_subdirectory(src)
 add_subdirectory(test)
+add_subdirectory(example)

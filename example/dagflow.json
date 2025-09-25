@@ -1,0 +1,45 @@
+{
+    "nodes": [
+        {
+            "name": "input",
+            "package_name": "input",
+            "depends_on": []
+        },
+        {
+            "name": "node1",
+            "package_name": "node1_dir",
+            "depends_on": [
+                "input"
+            ]
+        },
+        {
+            "name": "node2",
+            "package_name": "node2_dir",
+            "depends_on": [
+                "node1"
+            ]
+        },
+        {
+            "name": "node3",
+            "package_name": "node3_dir",
+            "depends_on": [
+                "node1"
+            ]
+        },
+        {
+            "name": "node4",
+            "package_name": "node4_dir",
+            "depends_on": [
+                "node2",
+                "node3"
+            ]
+        },
+        {
+            "name": "output",
+            "package_name": "output",
+            "depends_on": [
+                "node4"
+            ]
+        }
+    ]
+}
