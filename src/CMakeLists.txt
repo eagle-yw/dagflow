@@ -21,8 +21,15 @@ file(GLOB_RECURSE DAGFLOW_COMMON_MODULES LIST_DIRECTORIES false CONFIGURE_DEPEND
 
 target_sources(dagflow 
     PUBLIC FILE_SET CXX_MODULES FILES
-    ${DAGFLOW_COMMON_MODULES}
+    
     dagflow.cppm
+    pipeline.cppm
+    node.cppm
+    context.cppm
+    executor/executor.cppm
+    executor/threadpool.cppm
+    ${DAGFLOW_COMMON_MODULES}
+
 )
 
 target_link_libraries(dagflow PRIVATE

@@ -15,11 +15,13 @@ FetchContent_MakeAvailable(googletest)
 
 set(CMAKE_CXX_STANDARD ${_SAVED_CXX_STANDARD})
 
-add_executable(test 
-    test.cpp
+
+
+add_executable(unit_test
+    unit/test_threadpool.cpp
 )
 
-target_link_libraries(test 
+target_link_libraries(unit_test 
     gtest 
     gtest_main
     dagflow
