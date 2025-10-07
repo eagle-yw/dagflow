@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 include(FetchContent)
 FetchContent_Declare(
     json
-    SOURCE_DIR ${CMAKE_SOURCE_DIR}/thirdparty/json-3.12.0
+    SOURCE_DIR ${CMAKE_SOURCE_DIR}/thirdparty/json
     # GIT_REPOSITORY https://github.com/nlohmann/json.git
     # GIT_TAG v3.11.3
 )
