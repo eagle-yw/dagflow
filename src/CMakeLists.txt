@@ -1,6 +1,4 @@
 
-set(_SAVED_CXX_STANDARD ${CMAKE_CXX_STANDARD})
-set(CMAKE_CXX_STANDARD 17)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -11,8 +9,6 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(json)
 
-
-set(CMAKE_CXX_STANDARD ${_SAVED_CXX_STANDARD})
 
 
 add_library(dagflow)
@@ -33,5 +29,5 @@ target_sources(dagflow
 )
 
 target_link_libraries(dagflow PRIVATE
-    # nlohmann_json::nlohmann_json
+    nlohmann_json::nlohmann_json
 )

@@ -16,7 +16,7 @@
         },
         {
             "name": "macos-clang",
-            "displayName": "Clang21",
+            "displayName": "macos-clang",
             "description": "正在使用编译器: C = /opt/homebrew/opt/llvm/bin/clang, CXX = /opt/homebrew/opt/llvm/bin/clang++",
             "binaryDir": "${sourceDir}/build",
             "generator": "Ninja",
@@ -29,7 +29,7 @@
         },
         {
             "name": "linux-clang",
-            "displayName": "Clang20",
+            "displayName": "linux-clang",
             "description": "正在使用编译器: C = /usr/sbin/clang, CXX = /usr/sbin/clang++",
             "binaryDir": "${sourceDir}/build",
             "generator": "Ninja",
