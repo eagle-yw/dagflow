@@ -12,8 +12,9 @@ namespace concepts {
 
 template <typename T>
 concept node = requires(T t, Context &ctx, std::string_view sv) {
+  { t.name() } -> std::same_as<std::string>;
   { t.load(sv) } -> std::same_as<void>;
-  { t.process(ctx) } -> std::same_as<void>;
+  { t.process(ctx) } -> std::same_as<void>;  
 };
 
 } // namespace concepts
@@ -28,6 +29,7 @@ public:
   Node(Node &&) noexcept = default;
   Node &operator=(Node &&) noexcept = default;
 
+  auto name() -> std::string { return self_->name(); }
   auto load(std::string_view path) -> void { self_->load(path); }
 
   auto process(Context &ctx) -> void { self_->process(ctx); }
@@ -42,6 +44,7 @@ public:
 private:
   struct Concept {
     virtual ~Concept() = default;
+    virtual auto name() -> std::string = 0;
     virtual auto load(std::string_view path) -> void = 0;
     virtual auto process(Context &ctx) -> void = 0;
     virtual auto type() const -> const std::type_info & = 0;
@@ -50,6 +53,7 @@ private:
   template <concepts::node T> struct Model : Concept {
     Model(T &&impl_obj) : impl_obj_(std::move(impl_obj)) {}
 
+    auto name() -> std::string override { return impl_obj_.name(); }
     auto load(std::string_view path) -> void override { impl_obj_.load(path); }
 
     auto process(Context &ctx) -> void override { impl_obj_.process(ctx); }
